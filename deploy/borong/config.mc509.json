@@ -1,0 +1,98 @@
+{
+  "schema_version": 1,
+  "server": {
+    "status": "Borong service endpoint/checkpoint not supplied; wire contract must be confirmed"
+  },
+  "client": {
+    "host": "localhost",
+    "port": 8302,
+    "timeout_s": 120,
+    "adapter": "deploy.borong.sdk_adapter:create_adapter",
+    "target_floor": 32,
+    "execute": false,
+    "max_cycles": 0,
+    "observation_settle_s": 0.1,
+    "press_assist": false
+  },
+  "completion": {
+    "detector": "deploy.borong.yolo_completion:create_detector",
+    "phase_threshold": 0.75,
+    "phase_confirmations": 3,
+    "success_confirmations": 3,
+    "gate_mode": "phase_only",
+    "success_window": 5,
+    "motion_threshold_deg": 1.5,
+    "motion_window": 5,
+    "motion_required_hits": 3,
+    "press_phase_chunks": 3,
+    "after_lit_interval_s": 0.3
+  },
+  "sdk": {
+    "arrival_tolerance_deg": 2.0,
+    "arrival_confirmations": 2,
+    "arrival_timeout_s": 5.0,
+    "max_observation_skew_s": 0.1,
+    "sdk_root": "/home/mc509/Workspace/Panthera-HT_SDK",
+    "home_pose_path": "/home/mc509/Workspace/Panthera-HT_SDK/panthera_python/scripts/initial_pose.json",
+    "expected_camera_serials": {
+      "global": "251643062415",
+      "wrist": "CV278640010G"
+    },
+    "trajectory_mode": "act_reference_phase",
+    "control_period_s": 0.02,
+    "home_speed_deg_s": 15.0,
+    "expected_model": {
+      "joints": [
+        "joint1",
+        "joint2",
+        "joint3",
+        "joint4",
+        "joint5",
+        "joint6"
+      ],
+      "base": "base_link",
+      "tool": "tool_link",
+      "urdf_sha256": "4116159a79710e3d6f7fe5543c2d3caeca5881d3e19795d37ace8a7cc187a383",
+      "config_sha256": "33a3734b530de27f29091a7f5acf9b7e6378526ce834197a01ed0b071a661f70",
+      "motor_config_sha256": "fa1b8a14ccb4808d26736ccd819bb3bc5e831bb7173e4ca9ed1a643d0188fa42"
+    },
+    "home_acceleration_deg_s2": 60.0,
+    "task_reference_speed_deg_s": 50.0,
+    "task_reference_acceleration_deg_s2": 60.0,
+    "automatic_chunk_recovery": false,
+    "p3_postprocess": {
+      "enabled": true,
+      "deoscillate_threshold": 0.6,
+      "compensation_threshold": 0.9,
+      "last_step_j2_offset_deg": 3.0,
+      "last_step_j3_offset_deg": 3.0
+    },
+    "arrival_position_check_enabled": false,
+    "snag_relief": {
+      "enabled": false,
+      "observe_only": false,
+      "include_last_step": false,
+      "window_s": 0.15,
+      "j3_error_deg": 1.0,
+      "j3_speed_deg_s": 0.5,
+      "j2_decrease_deg": 3.0
+    }
+  },
+  "yolo": {
+    "weights": "/home/mc509/Workspace/VLA-JEPA-client/darui/assets/elevator_floor_yolo_v2/best.pt",
+    "weights_sha256": "b052ea5816c7035f87250b93f4c1d6f8313bce1fbae79ebbcf5bfba0ea653edf",
+    "camera": "global",
+    "device": "cpu",
+    "cpu_threads": 1,
+    "warmup_runs": 2,
+    "imgsz": 640,
+    "confidence": 0.6,
+    "iou": 0.45,
+    "baseline_camera": "global"
+  },
+  "logging": {
+    "enabled": true,
+    "root": "logs/runs",
+    "queue_size": 64
+  }
+}

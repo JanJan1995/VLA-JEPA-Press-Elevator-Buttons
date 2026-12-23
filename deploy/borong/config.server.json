@@ -1,0 +1,8 @@
+{
+  "checkpoint": "/data/scratch/chenzijian/borong_vla_jepa_5DOF/borong_serial_h7_joint5_bs32_ga8_5ep_gpu2_20261201_20261201_145541/deployment_serial/steps_2661/checkpoints/pytorch_model.pt",
+  "physical_gpu": 0,
+  "host": "localhost",
+  "port": 8302,
+  "seed": 42,
+  "warmup": true
+}

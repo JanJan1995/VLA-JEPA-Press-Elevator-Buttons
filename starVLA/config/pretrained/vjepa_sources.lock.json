@@ -1,0 +1,39 @@
+{
+  "official_source_commit": "204698b45b3712590f06245fbfba32d3be539812",
+  "official_source_url": "https://github.com/facebookresearch/vjepa2",
+  "encoders": {
+    "vjepa2-vitl-fpc64-256": {
+      "source_url": "https://huggingface.co/facebook/vjepa2-vitl-fpc64-256",
+      "hf_revision": "b3c1679b7c34d3255ef3547f27c7b226aefab26f",
+      "license": "MIT",
+      "sha256": {
+        "model.safetensors": "25466aef85727d16546c6cf8c99f12fcfad9cbca8225d45f23685e2e025b786b",
+        "README.md": "65f3dde72ddc07cf28e25cf11680626bf9e7fbf1d3a8b20695f878c070555212",
+        "video_preprocessor_config.json": "d2fab4418fc0390b62c4cd72ade56908a7929f80c62288adbe10dd8d23421227",
+        "config.json": "3dec96fe962e94e569182d3a7b9ef0dd74b6b8c89c337a428e43e10d593e70c9"
+      }
+    },
+    "vjepa2.1-vitl-fpc64-384": {
+      "source_url": "https://huggingface.co/Dev-Jahn/vjepa2.1-vitl-fpc64-384",
+      "hf_revision": "712c91d96b561e658385aac4ec52942e5b7fcaa6",
+      "license": "Apache-2.0 (HF port; upstream license separately pinned)",
+      "sha256": {
+        "model.safetensors": "7691f426cfc7c70fb4e7f57c05b1db861f6a461301ecd6af6ded20843b506cf6",
+        "README.md": "99380408f1276ba8e2361ee52e23acbdc4997ee204ac5ab1c3519acc6c425257",
+        "modeling_vjepa21.py": "f5cf2a7c6c10ed2f0b6bccd66cb4952c8acb6a4ffd7ddb132100af5689e9da02",
+        "configuration_vjepa21.py": "edbf49b33d9e11df441b28a884b3eb14dbbc35b61fdc24154f51e4d9ef019608",
+        "config.json": "03a195cbd87453111096f964687fc9a73c863e1da5772e220730156a3f1c54a1"
+      }
+    }
+  },
+  "official_source_sha256": {
+    "app/vjepa_2_1/models/vision_transformer.py": "d2932eabeba684d8f558302a13cfd4be70a0170ee5112f5a794652d0a29089b9",
+    "app/vjepa_2_1/models/predictor.py": "30111720eb90c6dcdde44521cea53cc736020f984e5573150fd3dc7b4acc05d8",
+    "app/vjepa_2_1/models/utils/patch_embed.py": "29e11ab97ab3ccdef107d6a7d0d7b374b58e712076cc3561f07b7e603c9b5165",
+    "app/vjepa_2_1/models/utils/modules.py": "64be6a87bd9f18d385f4e44186db3347d1665e18a1f0511d51d3b305531562e2",
+    "app/vjepa_2_1/models/utils/pos_embs.py": "bc0c2f1ef55a7b8511efa4c4724249eccdbb850d7c26bf6082bd780cb15a8bd3",
+    "app/vjepa_2_1/models/utils/masks_dist.py": "71c46e536b5db248de08ab3e40d32b71f2b67d148adec3dda88d92b98ca27c85",
+    "src/masks/utils.py": "833f111a0fa5ffdbd3a6412e2dace2517c3c178f49c14f8bb631d9f6a070dfd0",
+    "src/utils/tensors.py": "782b58bd2af456e184750e5318ab773105108383f61b280fe4c7a90f46add2c8"
+  }
+}

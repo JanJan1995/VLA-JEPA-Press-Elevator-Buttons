@@ -1,0 +1,29 @@
+# Training baseline: Linux x86_64, Python 3.11; install Torch CUDA wheels first.
+# Deliberately use a compatible public LeRobot/Transformers/Hub combination,
+# rather than the developer environment's editable package metadata.
+torch==2.7.1
+torchvision==0.22.1
+transformers==4.57.1
+huggingface-hub==0.35.3
+tokenizers==0.22.1
+accelerate==1.12.0
+deepspeed==0.16.9
+lerobot==0.4.4
+diffusers==0.35.2
+numpy==2.2.6
+pandas==2.3.3
+pyarrow==22.0.0
+av==15.1.0
+pillow==10.4.0
+qwen-vl-utils==0.0.14
+omegaconf==2.3.0
+einops==0.8.1
+safetensors==0.6.2
+timm==1.0.22
+scipy==1.15.3
+wandb==0.24.2
+rich==14.2.0
+PyYAML==6.0.3
+tqdm==4.67.1
+# Imported by the framework's dataset registry even with the PyAV backend.
+decord==0.6.0

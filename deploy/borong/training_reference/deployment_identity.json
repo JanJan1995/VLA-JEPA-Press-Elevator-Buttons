@@ -1,0 +1,7 @@
+{
+  "source": "steps_2661/export_verification.json; not independently rehashed model weights",
+  "training_config_sha256": "d3238e095eee256e67d805e344283199d0966385f1e3935a638f9b8616fb96dd",
+  "dataset_statistics_sha256": "a7f90aa94791ed6f589670e46aeb8cf03c6eb8ae3fa5ea9b75c8987c7fc1df04",
+  "weights_sha256": "c7565057f38fac4c35bc1c05301f12fcfe0f3d82b3f78b2e04362a51220d9ea4",
+  "normalization_sha256": "3b31e2de7ce214d024e578d1fa3fa32e74b8d1997834aad7dc844561dc7c6e13"
+}

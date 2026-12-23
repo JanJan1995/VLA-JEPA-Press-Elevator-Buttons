@@ -1,0 +1,101 @@
+# Python caches
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Publish one reusable training template; keep all local experiments private.
+/workspace/*
+!/workspace/template/
+/workspace/template/preparation/
+/workspace/template/outputs/
+
+# Local backups and generated runtime output
+/.client_backups/
+/.deployment_sync_backup/
+/deploy/.borong_backups/
+/output/
+/outputs/
+**/logs/
+**/logs_async/
+**/wandb/
+**/tensorboard/
+**/checkpoints/
+**/final_model/
+**/runs/
+*.log
+*.log.*
+*.out
+*.err
+*.tfevents.*
+**/events.jsonl
+**/metrics.jsonl
+**/summary.jsonl
+*_check.txt
+
+# Model / optimizer weights (including common export formats)
+*.pt
+*.pth
+*.pth.tar
+*.ckpt
+*.safetensors
+*.onnx
+*.bin
+*.h5
+*.hdf5
+*.pkl
+*.pickle
+*.engine
+*.plan
+*.tflite
+*.pb
+*.weights
+*.gguf
+*.ggml
+*.data-?????-of-?????
+
+# Generated datasets, arrays, packages and configuration backups
+*.parquet
+*.npy
+*.npz
+*.tar
+*.tar.gz
+*.tgz
+*.zip
+*.before_*.json
+.env
+.env.*
+!.env.example
+
+# Keep local tests and raw audit artifacts without publishing them.
+tests/
+/docs/audits/
+/docs/audit_20261010/
+/deploy/darui_async/validation_async/
+
+# Historical one-off transfer manifests (runtime identity files stay tracked).
+/DEPLOY_COMMON_SHA256SUMS
+/FLOOR_UPDATE_SHA256SUMS
+/SPEED_SEED_UPDATE_SHA256SUMS
+/deploy/MANIFEST.sha256
+/deploy/darui_async/SHA256SUMS
+
+# Public scope: training + the existing Borong H7 synchronous reference.
+# All excluded code and documents remain in the local working directory.
+/deploy/*
+!/deploy/borong/
+/deploy/borong/*.md
+!/deploy/borong/README.md
+/deploy/borong/DARUI_SOURCE.json
+/deployment/
+/examples/
+/run_client.sh
+/pip-list-vla-jepa.txt
+/AGENTS.md
+/scripts/audit_plan_durations.py
+/scripts/probe_rtc_rtt.py
+/docs/*
+!/docs/README.md
+!/docs/ENVIRONMENT.md
+!/docs/TRAINING_ARTIFACTS.md
+!/docs/TRAINING_METRICS.md
+!/docs/BORONG_RABC_TAIL_PADDING_20261223.md

@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "source": "/home/chenzijian/workspace/Borong_robot/datasets/press_elevator_button_all_buttons_borong_30fps_j5zero_processed_fixed70_v1/meta/tasks.parquet",
+  "source_sha256": "6eb5b4da1ccad95834d394a332cef9d876aade270df4e5027d29dbbf360d09d8",
+  "prompts": {
+    "24": "Press the button for the 24th floor, located at the bottom of the left column, below 25th floor.",
+    "25": "Press the button for the 25th floor, located in the left column, below 26th floor and above 24th floor.",
+    "26": "Press the button for the 26th floor, located in the left column, below 27th floor and above 25th floor.",
+    "27": "Press the button for the 27th floor, located in the left column, below 28th floor and above 26th floor.",
+    "28": "Press the button for the 28th floor, located in the left column, below 29th floor and above 27th floor.",
+    "29": "Press the button for the 29th floor, located at the top of the left column, above 28th floor.",
+    "30": "Press the button for the 30th floor, located at the bottom of the right column, below 31st floor.",
+    "31": "Press the button for the 31st floor, located in the right column, below 32nd floor and above 30th floor.",
+    "32": "Press the button for the 32nd floor, located in the right column, below 33rd floor and above 31st floor.",
+    "33": "Press the button for the 33rd floor, located in the right column, below 34th floor and above 32nd floor.",
+    "34": "Press the button for the 34th floor, located in the right column, below 35th floor and above 33rd floor.",
+    "35": "Press the button for the 35th floor, located at the top of the right column, above 34th floor."
+  }
+}
