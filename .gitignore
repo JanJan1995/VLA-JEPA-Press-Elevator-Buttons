@@ -1,0 +1,70 @@
+# Python caches
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Publish one reusable training template; keep all local experiments private.
+/workspace/*
+!/workspace/template/
+/workspace/template/preparation/
+/workspace/template/outputs/
+
+# Local backups and generated runtime output
+/.client_backups/
+/.deployment_sync_backup/
+/deploy/.borong_backups/
+/output/
+/outputs/
+**/logs/
+**/logs_async/
+**/wandb/
+**/tensorboard/
+**/checkpoints/
+**/final_model/
+**/runs/
+*.log
+*.log.*
+*.out
+*.err
+*.tfevents.*
+**/events.jsonl
+**/metrics.jsonl
+**/summary.jsonl
+*_check.txt
+
+# Model / optimizer weights (including common export formats)
+*.pt
+*.pth
+*.pth.tar
+*.ckpt
+*.safetensors
+*.onnx
+*.bin
+*.h5
+*.hdf5
+*.pkl
+*.pickle
+*.engine
+*.plan
+*.tflite
+*.pb
+*.weights
+*.gguf
+*.ggml
+*.data-?????-of-?????
+
+# Generated datasets, arrays, packages and configuration backups
+*.parquet
+*.npy
+*.npz
+*.tar
+*.tar.gz
+*.tgz
+*.zip
+*.before_*.json
+.env
+.env.*
+!.env.example
+
+# Internal migration notes remain local.
+/docs/VLA_JEPA_2_1_384_REVISED_MIGRATION_PLAN_20260914.md

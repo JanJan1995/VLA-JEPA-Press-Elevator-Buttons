@@ -1,0 +1,731 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>VLA-JEPA 模型漫画笔记</title>
+  <style>
+    :root {
+      --paper: #fffaf0;
+      --surface: #ffffff;
+      --ink: #20201e;
+      --muted: #66645f;
+      --line: #ded8ca;
+      --blue: #175fa8;
+      --blue-soft: #eaf3fb;
+      --coral: #c84b31;
+      --coral-soft: #fff0eb;
+      --green: #577832;
+      --green-soft: #eff5e7;
+      --yellow: #e0a00b;
+      --yellow-soft: #fff6d9;
+      --code: #272822;
+    }
+
+    * { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--paper);
+      font-family: Inter, "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
+      font-size: 17px;
+      line-height: 1.8;
+      letter-spacing: 0;
+      overflow-x: hidden;
+    }
+
+    a { color: var(--blue); }
+
+    header {
+      padding: 64px 24px 42px;
+      border-bottom: 1px solid var(--line);
+      background: var(--surface);
+    }
+
+    header .inner,
+    main,
+    footer {
+      width: min(1120px, calc(100% - 32px));
+      margin: 0 auto;
+    }
+
+    .eyebrow {
+      margin: 0 0 10px;
+      color: var(--coral);
+      font-size: 14px;
+      font-weight: 800;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      max-width: 900px;
+      margin: 0;
+      font-size: 60px;
+      line-height: 1.1;
+      letter-spacing: 0;
+    }
+
+    .lead {
+      max-width: 820px;
+      margin: 22px 0 0;
+      color: var(--muted);
+      font-size: 20px;
+    }
+
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      overflow-x: auto;
+      border-bottom: 1px solid var(--line);
+      background: rgba(255, 255, 255, 0.96);
+    }
+
+    nav .inner {
+      display: flex;
+      width: min(1120px, calc(100% - 32px));
+      min-width: max-content;
+      margin: 0 auto;
+      gap: 22px;
+      padding: 12px 0;
+    }
+
+    nav a {
+      color: var(--ink);
+      font-size: 14px;
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    main { padding: 28px 0 80px; }
+
+    section {
+      padding: 54px 0 26px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    h2 {
+      margin: 0 0 20px;
+      font-size: 40px;
+      line-height: 1.25;
+      letter-spacing: 0;
+    }
+
+    h3 {
+      margin: 30px 0 8px;
+      font-size: 22px;
+      line-height: 1.4;
+    }
+
+    p { max-width: 860px; margin: 12px 0; }
+
+    .summary {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+      margin: 18px 0 6px;
+    }
+
+    .summary article {
+      min-height: 150px;
+      padding: 20px;
+      border: 1px solid var(--line);
+      border-top: 5px solid var(--blue);
+      border-radius: 6px;
+      background: var(--surface);
+    }
+
+    .summary article:nth-child(2) { border-top-color: var(--coral); }
+    .summary article:nth-child(3) { border-top-color: var(--green); }
+    .summary strong { display: block; margin-bottom: 8px; font-size: 19px; }
+
+    figure {
+      margin: 28px 0 18px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--surface);
+      overflow: hidden;
+    }
+
+    figure img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    figcaption {
+      padding: 12px 16px;
+      color: var(--muted);
+      border-top: 1px solid var(--line);
+      font-size: 14px;
+    }
+
+    .story {
+      max-width: 900px;
+      padding-left: 20px;
+      border-left: 4px solid var(--yellow);
+    }
+
+    .note,
+    .warning,
+    .answer {
+      max-width: 900px;
+      margin: 22px 0;
+      padding: 18px 20px;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+    }
+
+    .note { background: var(--blue-soft); border-color: #bad4ea; }
+    .warning { background: var(--coral-soft); border-color: #efc5b9; }
+    .answer { background: var(--green-soft); border-color: #cadbb4; }
+
+    .note strong,
+    .warning strong,
+    .answer strong { display: block; margin-bottom: 4px; }
+
+    .flow {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr auto 1fr;
+      align-items: stretch;
+      gap: 10px;
+      margin: 24px 0;
+    }
+
+    .flow .node {
+      display: grid;
+      place-items: center;
+      min-height: 104px;
+      padding: 14px;
+      border: 2px solid var(--blue);
+      border-radius: 6px;
+      background: var(--surface);
+      text-align: center;
+      font-weight: 750;
+    }
+
+    .flow .node.green { border-color: var(--green); }
+    .flow .node.yellow { border-color: var(--yellow); }
+    .flow .arrow { align-self: center; color: var(--muted); font-size: 28px; font-weight: 800; }
+
+    .tensor-flow {
+      display: flex;
+      align-items: stretch;
+      gap: 10px;
+      margin: 22px 0;
+      overflow-x: auto;
+      padding: 4px 2px 12px;
+    }
+
+    .tensor {
+      display: grid;
+      align-content: center;
+      min-width: 170px;
+      min-height: 112px;
+      padding: 14px;
+      border: 2px solid var(--blue);
+      border-radius: 6px;
+      background: var(--surface);
+    }
+
+    .tensor.green { border-color: var(--green); }
+    .tensor.coral { border-color: var(--coral); }
+    .tensor.yellow { border-color: var(--yellow); }
+    .tensor strong { display: block; font-size: 15px; }
+    .tensor code { width: fit-content; margin-top: 7px; white-space: nowrap; }
+
+    .tensor-arrow {
+      display: grid;
+      place-items: center;
+      min-width: 34px;
+      color: var(--muted);
+      font-size: 25px;
+      font-weight: 800;
+    }
+
+    .shape-key {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 14px 0 24px;
+    }
+
+    .shape-key span {
+      padding: 5px 9px;
+      border: 1px solid var(--line);
+      border-radius: 4px;
+      background: var(--surface);
+      font-size: 14px;
+    }
+
+    table {
+      width: 100%;
+      margin: 22px 0;
+      border-collapse: collapse;
+      background: var(--surface);
+      font-size: 15px;
+    }
+
+    th, td {
+      padding: 12px 14px;
+      border: 1px solid var(--line);
+      text-align: left;
+      vertical-align: top;
+    }
+
+    th { background: #f5f3ed; }
+
+    code {
+      padding: 2px 5px;
+      border-radius: 4px;
+      background: #efede7;
+      font-family: "SFMono-Regular", Consolas, monospace;
+      font-size: 0.9em;
+    }
+
+    pre {
+      max-width: 100%;
+      overflow-x: auto;
+      padding: 18px;
+      border-radius: 6px;
+      color: #f7f7f2;
+      background: var(--code);
+      font-size: 14px;
+      line-height: 1.6;
+    }
+
+    pre code { padding: 0; color: inherit; background: transparent; }
+
+    .equation {
+      width: fit-content;
+      max-width: 100%;
+      margin: 20px 0;
+      padding: 14px 20px;
+      border: 2px solid var(--ink);
+      border-radius: 6px;
+      background: var(--yellow-soft);
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 24px;
+      font-weight: 700;
+    }
+
+    .module-list {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-top: 20px;
+    }
+
+    .module-list div {
+      padding: 14px 16px;
+      border-left: 4px solid var(--blue);
+      background: var(--surface);
+    }
+
+    .module-list div:nth-child(2) { border-left-color: var(--coral); }
+    .module-list div:nth-child(3) { border-left-color: var(--green); }
+    .module-list div:nth-child(4) { border-left-color: var(--yellow); }
+
+    footer {
+      padding: 30px 0 50px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    @media (max-width: 760px) {
+      body { font-size: 16px; }
+      header { padding: 42px 18px 32px; }
+      h1 { font-size: 32px; }
+      h2 { font-size: 28px; }
+      .equation { font-size: 18px; }
+      .summary, .module-list { grid-template-columns: 1fr; }
+      .flow { grid-template-columns: 1fr; }
+      .flow .arrow { justify-self: center; transform: rotate(90deg); }
+      .tensor-flow { align-items: center; flex-direction: column; overflow-x: visible; }
+      .tensor { width: 100%; min-width: 0; }
+      .tensor-arrow { min-height: 28px; transform: rotate(90deg); }
+      table { display: block; overflow-x: auto; white-space: nowrap; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="inner">
+      <p class="eyebrow">VLA-JEPA 模型漫画笔记</p>
+      <h1>未来帧是老师的答案，不是学生的提示</h1>
+      <p class="lead">从数据流一路追踪到 Tensor shape：看懂 Qwen3-VL、冻结的 V-JEPA2、latent world model 和 Flow Matching 动作头怎样合作，并分清 7 步动作、两组 32 tokens 与 FLARE。</p>
+    </div>
+  </header>
+
+  <nav aria-label="章节导航">
+    <div class="inner">
+      <a href="#cast">角色</a>
+      <a href="#flow">数据流</a>
+      <a href="#action-head">动作头 Shape</a>
+      <a href="#flare">FLARE</a>
+      <a href="#leakage">防泄漏</a>
+      <a href="#loss">损失</a>
+      <a href="#ema">EMA</a>
+      <a href="#inference">推理</a>
+      <a href="#code">源码映射</a>
+    </div>
+  </nav>
+
+  <main>
+    <section id="start">
+      <h2>先记住三个结论</h2>
+      <div class="summary">
+        <article>
+          <strong>训练目标不是 target encoder</strong>
+          target encoder 负责制作未来状态标签；真正被优化的是 Qwen3-VL、world predictor 和 action head。
+        </article>
+        <article>
+          <strong>target encoder 不是 Qwen3-VL</strong>
+          它是独立的 V-JEPA2 视频编码器，读取未来视频并输出稳定的 latent state。
+        </article>
+        <article>
+          <strong>推理不需要未来视频</strong>
+          部署时只运行 Qwen3-VL 和 action head。V-JEPA2 与 world model 完成教学任务后退出推理路径。
+        </article>
+      </div>
+    </section>
+
+    <section id="cast">
+      <h2>四位角色登场</h2>
+      <p class="story">想象机器人正在课堂里学习按电梯。Qwen3-VL 是学生，V-JEPA2 是拿着标准答案的老师，world model 是检查学生是否理解变化规律的助教，action head 则把理解转成机械臂真正能执行的动作。</p>
+      <figure>
+        <img src="assets/01-characters.png" alt="VLA-JEPA 四个核心子模块的漫画角色与输入输出">
+        <figcaption>图 1：角色概览。技术上的真实连接关系以下一节训练数据流为准。</figcaption>
+      </figure>
+
+      <div class="module-list">
+        <div><strong>Qwen3-VL 学生</strong><br>只看当前双相机图像和任务文本，产生 latent action tokens 与 embodied action tokens。</div>
+        <div><strong>V-JEPA2 老师</strong><br>读取 8 帧双相机视频，输出每个时间片的世界状态特征，全程冻结。</div>
+        <div><strong>Latent World Model</strong><br>使用过去状态特征和 latent action，预测下一时刻状态特征。</div>
+        <div><strong>Flow Matching Action Head</strong><br>使用动作查询和机器人 state，从噪声生成连续 action chunk。</div>
+      </div>
+
+      <div class="answer">
+        <strong>“encoder 到底指谁？”</strong>
+        Qwen3-VL 内部有自己的视觉 encoder，但论文中的 <em>target encoder / world state encoder</em> 特指外部 V-JEPA2。两个 encoder 架构不同，也不共享权重。
+      </div>
+    </section>
+
+    <section id="flow">
+      <h2>一份机器人数据走两条路</h2>
+      <p>同一条 episode 会提供五类信息：当前双相机图像、未来视频片段、任务文本、机器人状态和真实动作。它们不会被一股脑塞进同一个模型，而是分成“理解世界变化”和“学习执行动作”两条监督路径。</p>
+      <figure>
+        <img src="assets/02-training-flow.png" alt="VLA-JEPA 在机器人数据微调时的完整双分支数据流">
+        <figcaption>图 2：机器人数据微调的完整数据流。蓝色是 Qwen3-VL 路径，绿色是世界状态预测，黄色是动作预测。</figcaption>
+      </figure>
+
+      <h3>蓝色学生路径</h3>
+      <p>数据加载器取 up camera、wrist camera 的当前帧和 task description。Qwen3-VL 并不直接输出数值动作，而是从两组特殊 token 位置抽取两种条件表示：</p>
+      <ul>
+        <li><code>latent action tokens [B, 24, 2048]</code>：3 个 latent transition，每个使用 8 个 token，供 V-JEPA world predictor 使用。</li>
+        <li><code>embodied action tokens [B, 32, 2048]</code>：浓缩当前图像、语言和任务动作条件，供 Flow Matching action head 作为 K/V。</li>
+      </ul>
+      <p>分成两组是因为监督目标不同：latent action 要解释未来视觉状态变化，embodied action 要条件化机器人控制。它们共享 Qwen 上下文，但不是两份最终数值动作。</p>
+
+      <h3>珊瑚色老师路径</h3>
+      <p>同步的 8 帧双相机视频进入冻结的 V-JEPA2。每个视角先独立编码，再沿 feature 维拼接，形成统一世界状态序列。代码中的 V-JEPA2 tubelet size 为 2，所以 8 个原始视频帧会形成 4 个时间片状态。</p>
+      <div class="tensor-flow" aria-label="V-JEPA2 双相机 Tensor shape 流转">
+        <div class="tensor coral"><strong>双相机视频</strong><code>[B, 2, 8, 3, 256, 256]</code></div>
+        <div class="tensor-arrow">→</div>
+        <div class="tensor coral"><strong>按视角编码</strong><code>[2B, 1024, 1024]</code></div>
+        <div class="tensor-arrow">→</div>
+        <div class="tensor green"><strong>拼接双视角特征</strong><code>[B, 1024, 2048]</code></div>
+      </div>
+      <p>这里每个时间片有 <code>16×16=256</code> 个 patch tokens，4 个时间片共 <code>1024</code> tokens；两个相机沿最后一维拼接，所以 feature width 从 1024 变成 2048。</p>
+
+      <h3>绿色世界模型路径</h3>
+      <p>world predictor 拿到过去状态 <code>s0, s1, s2</code> 和 Qwen3-VL 生成的 latent action tokens，预测右移一位的状态 <code>ŝ1, ŝ2, ŝ3</code>。训练采用 teacher forcing：每一步上下文使用老师编码出的真实过去状态，而不是把自己上一步的预测继续滚动下去。</p>
+      <pre><code>input_states     : [B, 3*256, 2048] = [B, 768, 2048]
+latent_actions   : [B, 3*8,   2048] = [B,  24, 2048]
+predicted_states : [B, 3*256, 2048] = [B, 768, 2048]
+target_states    : [B, 3*256, 2048] = [B, 768, 2048]
+L_world          : scalar</code></pre>
+
+      <h3>黄色动作路径</h3>
+      <p>action head 使用 embodied action tokens、当前机器人 state 和带噪 action，通过 conditional flow matching 学习一个速度场。推理时从高斯噪声出发，经过若干积分步骤得到完整 action chunk。</p>
+
+      <div class="warning">
+        <strong>先拆开两个“7”</strong>
+        <code>action_dim = 7</code> 表示每一步有 7 个控制量；<code>action_horizon = 7</code> 表示一次预测 7 个时间步。当前输出是 <code>[B, 7, 7]</code>，第二维是时间，第三维是动作通道。
+      </div>
+    </section>
+
+    <section id="action-head">
+      <h2>动作头解剖：7 步不是 32 步</h2>
+      <p class="story">把 32 想成两排工作席位，把 7 想成真正交付给机器人的 7 张动作指令。席位负责组织信息，但不等于执行时刻。</p>
+
+      <div class="shape-key" aria-label="Tensor shape 符号">
+        <span><code>B</code>：batch size</span>
+        <span><code>H=7</code>：action horizon</span>
+        <span><code>A=7</code>：action dimension</span>
+        <span><code>M=32</code>：token 槽位数</span>
+        <span><code>Dq=2048</code>：Qwen hidden size</span>
+        <span><code>Dd=768</code>：DiT-B input width</span>
+      </div>
+
+      <h3>第一组 32：Qwen 条件 tokens</h3>
+      <p>Prompt 中真正插入了 32 次相同的特殊 token <code>&lt;|embodied_action|&gt;</code>。重复的是 token ID，不是把一个已经算好的 Qwen hidden state 复制 32 次。</p>
+      <div class="tensor-flow" aria-label="Embodied action token shape 流转">
+        <div class="tensor coral"><strong>特殊 token IDs</strong><code>[B, 32]</code></div>
+        <div class="tensor-arrow">→</div>
+        <div class="tensor coral"><strong>初始词向量</strong><code>[B, 32, 2048]</code></div>
+        <div class="tensor-arrow">→</div>
+        <div class="tensor coral"><strong>Qwen 上下文化</strong><code>[B, 32, 2048]</code></div>
+      </div>
+      <p>32 个位置最初查到同一个词向量，但位置和可见上下文不同，经过 Qwen 后成为 32 个不同的条件表示。它们不是 image patches，也没有逐个对应未来 32 帧。</p>
+
+      <h3>第二组 32：DiT future slots</h3>
+      <p><code>future_tokens</code> 是一张可学习参数表 <code>[32, 768]</code>，对 batch 展开为 <code>[B, 32, 768]</code>。在当前实现中，它们是 DiT 的中间计算空间，不直接对应动作时间步。</p>
+
+      <div class="tensor-flow" aria-label="Action DiT Query shape 拼接">
+        <div class="tensor green"><strong>机器人 state</strong><code>[B, 1, 8] → [B, 1, 768]</code></div>
+        <div class="tensor-arrow">+</div>
+        <div class="tensor yellow"><strong>future slots</strong><code>[B, 32, 768]</code></div>
+        <div class="tensor-arrow">+</div>
+        <div class="tensor green"><strong>带噪 action</strong><code>[B, 7, 7] → [B, 7, 768]</code></div>
+        <div class="tensor-arrow">=</div>
+        <div class="tensor"><strong>DiT hidden states / Q</strong><code>[B, 40, 768]</code></div>
+      </div>
+
+      <p>训练时先采样真实动作与噪声之间的位置，所有 action Tensor 的 shape 都保持不变：</p>
+      <pre><code>real_action  A      : [B, 7, 7]
+noise        epsilon: [B, 7, 7]
+flow time    t      : [B, 1, 1]   # 广播到整个动作块
+noisy_action A_t    : [B, 7, 7]
+target_velocity     : [B, 7, 7]
+pred_velocity       : [B, 7, 7]</code></pre>
+      <p>Qwen 的 32 个 embodied tokens 不会与噪声 action 做逐位置相加。它们作为 cross-attention 条件，告诉 7 个 action queries 应该把噪声往哪个动作方向修正。</p>
+
+      <h3>Q 比 K/V 多没有问题</h3>
+      <p>Cross-attention 的 Query 来自 40 个 DiT tokens，K/V 来自 32 个 Qwen embodied-action tokens。序列长度不要求相等；每个 Query 都可以查询同一组 K/V。</p>
+      <div class="tensor-flow" aria-label="Cross attention shape 流转">
+        <div class="tensor"><strong>Q：DiT tokens</strong><code>[B, 40, 768]</code></div>
+        <div class="tensor-arrow">×</div>
+        <div class="tensor coral"><strong>K/V：Qwen 条件</strong><code>[B, 32, 2048]</code></div>
+        <div class="tensor-arrow">→</div>
+        <div class="tensor yellow"><strong>12 头注意力分数</strong><code>[B, 12, 40, 32]</code></div>
+      </div>
+      <p>注意力层先把 Q、K、V 投影到相同的 head dimension。矩阵的 40 行对应 40 个 Query，32 列对应可查询的条件；每一行独立在 32 列上做 softmax。</p>
+
+      <h3>真正的动作输出</h3>
+      <div class="tensor-flow" aria-label="Action output shape 流转">
+        <div class="tensor"><strong>DiT 输出</strong><code>[B, 40, 1024]</code></div>
+        <div class="tensor-arrow">→</div>
+        <div class="tensor green"><strong>Action decoder</strong><code>[B, 40, 7]</code></div>
+        <div class="tensor-arrow">→</div>
+        <div class="tensor yellow"><strong>只取最后 7 位</strong><code>[B, 7, 7]</code></div>
+      </div>
+      <p>前 1 个 state 输出和 32 个 future-slot 输出都被丢弃；它们只能通过交替的 cross-attention 与 self-attention 间接影响最后 7 个 action positions。</p>
+
+      <table>
+        <thead><tr><th>容易混淆的数字</th><th>真实含义</th><th>是否对应时间步</th></tr></thead>
+        <tbody>
+          <tr><td><code>num_embodied_action_tokens=32</code></td><td>Qwen 侧的视觉语言动作条件</td><td>否</td></tr>
+          <tr><td><code>num_target_vision_tokens=32</code></td><td>DiT 侧的可学习中间槽位</td><td>否</td></tr>
+          <tr><td><code>action_horizon=7</code></td><td>一次生成的 action chunk 长度</td><td>是</td></tr>
+          <tr><td><code>action_dim=7</code></td><td>单步动作的控制通道数</td><td>不是时间长度</td></tr>
+        </tbody>
+      </table>
+
+      <div class="note">
+        <strong>为什么保留 32 个 future slots？</strong>
+        它们为 DiT 提供可学习的 latent workspace：先从 Qwen 条件中读取信息，再通过 self-attention 与 state/action tokens 交换信息。但当前 VLA-JEPA 没有给这些槽位单独计算辅助损失，因此“32 最优”应视为继承的工程选择；修改数量会破坏预训练 checkpoint 的参数 shape，不能只改 YAML。
+      </div>
+    </section>
+
+    <section id="flare">
+      <h2>FLARE：预测未来特征，不是画出目标框</h2>
+      <p>标准 FLARE（Future Latent Representation Alignment）会从 DiT 某个中间层取出 future-token activations，并要求它们接近真实未来观测的冻结或 EMA target embedding。</p>
+
+      <div class="tensor-flow" aria-label="FLARE latent alignment shape 流转">
+        <div class="tensor"><strong>DiT 中间层 future slots</strong><code>[B, 32, D]</code></div>
+        <div class="tensor-arrow">↔</div>
+        <div class="tensor coral"><strong>未来图像 target encoder</strong><code>[B, 32, D]</code></div>
+        <div class="tensor-arrow">→</div>
+        <div class="tensor yellow"><strong>余弦对齐损失</strong><code>L_align: scalar</code></div>
+      </div>
+      <div class="equation">L<sub>total</sub> = L<sub>flow matching</sub> + λ × L<sub>align</sub></div>
+      <p>它教模型预判“执行动作后，任务相关的视觉状态会怎样变化”。在按电梯任务中，这可能让表示更关注末端执行器接近目标按钮、按钮在 wrist 视野中变大等变化，因此会<strong>间接</strong>增强目标相关性。</p>
+
+      <div class="warning">
+        <strong>FLARE 不等于显式 grounding</strong>
+        它不输出按钮的 bounding box、中心坐标或 segmentation mask，也不能保证某个 future token 专门表示 30F 按钮。显式 grounding 仍主要依靠 VLM 的视觉语言能力、空间描述和检测/坐标类监督。
+      </div>
+
+      <table>
+        <thead><tr><th>机制</th><th>预测目标</th><th>当前仓库状态</th></tr></thead>
+        <tbody>
+          <tr><td>VLA-JEPA world model</td><td>V-JEPA2 未来视频 token states，使用 L1 loss</td><td>已启用</td></tr>
+          <tr><td>Flow Matching action loss</td><td>7 步动作块的速度场</td><td>已启用</td></tr>
+          <tr><td>FLARE future-token alignment</td><td>DiT future slots 对齐未来观测 embedding</td><td><strong>未启用</strong></td></tr>
+          <tr><td>显式目标 grounding</td><td>框、点、mask 或 referring expression</td><td>不属于 FLARE loss</td></tr>
+        </tbody>
+      </table>
+
+      <p>源码把 <code>return_all_hidden_states</code> 设为 <code>false</code>，并注明 <code>not using flare now</code>。所以当前 32 个 future slots 参与动作计算，但没有和真实未来图像特征计算 FLARE loss。</p>
+    </section>
+
+    <section id="leakage">
+      <h2>未来帧只能当答案</h2>
+      <p class="story">考试时，学生可以在交卷之后拿标准答案订正，但不能在作答时把答案放在桌面上。VLA-JEPA 所说的 leakage-free，就是把未来视频锁在老师一侧。</p>
+      <figure>
+        <img src="assets/03-leakage-free.png" alt="未来视频只用于监督而不进入学生输入的对比漫画">
+        <figcaption>图 3：错误捷径与 leakage-free 学习。未来视频只能生成监督目标。</figcaption>
+      </figure>
+
+      <div class="flow" aria-label="无信息泄漏的数据流">
+        <div class="node">当前双相机图像<br>任务文本</div>
+        <div class="arrow">→</div>
+        <div class="node">Qwen3-VL<br>潜在动作</div>
+        <div class="arrow">→</div>
+        <div class="node green">World Predictor<br>预测未来 latent state</div>
+      </div>
+
+      <p>未来视频只走另一条支路：</p>
+      <div class="flow" aria-label="未来状态监督的数据流">
+        <div class="node">未来双相机视频</div>
+        <div class="arrow">→</div>
+        <div class="node" style="border-color: var(--coral)">冻结 V-JEPA2<br>stop-gradient</div>
+        <div class="arrow">→</div>
+        <div class="node green">目标未来 latent state<br>只用于计算损失</div>
+      </div>
+
+      <p>如果把未来帧也输入 Qwen3-VL，latent action 最简单的策略就是压缩和搬运未来画面，而不是解释“当前状态通过什么变化到达未来状态”。训练损失可能很好看，但推理时没有未来帧可抄，策略就会失效。</p>
+    </section>
+
+    <section id="loss">
+      <h2>两种损失纠正两种错误</h2>
+      <figure>
+        <img src="assets/04-two-losses.png" alt="状态对齐损失与动作 flow matching 损失的漫画解释">
+        <figcaption>图 4：状态损失教模型理解变化，动作损失教机器人执行轨迹。</figcaption>
+      </figure>
+
+      <h3>状态对齐损失</h3>
+      <div class="equation">L<sub>WM</sub> = mean absolute error(predicted future state, target future state)</div>
+      <p>这就是代码里的 L1 loss。梯度会经过 <code>vj_predictor</code> 返回 Qwen3-VL 的 latent action 表示，但不会进入 V-JEPA2。</p>
+
+      <h3>动作 Flow Matching 损失</h3>
+      <div class="equation">L<sub>FM</sub> = mean squared error(predicted velocity, real action direction)</div>
+      <p>它监督 <code>[B, 7, 7]</code> 的速度场，让推理过程能从同 shape 的高斯噪声逐步积分为动作块。</p>
+
+      <div class="equation">总损失 = L<sub>FM</sub> + β × L<sub>WM</sub></div>
+      <p>论文用 β 控制世界模型监督强度。当前源码直接返回 <code>wm_loss * 0.1</code>，训练循环再将所有 loss 相加，因此现有实现等价于 β = 0.1。配置文件里的 <code>trainer.loss_scale</code> 当前没有参与这条求和路径，正式训练前应统一这两个入口。</p>
+    </section>
+
+    <section id="ema">
+      <h2>EMA 到底在哪里</h2>
+      <figure>
+        <img src="assets/05-ema.png" alt="标准 V-JEPA2 预训练 EMA 与当前 VLA-JEPA 静态老师的区别">
+        <figcaption>图 5：EMA 属于 V-JEPA2 原始自监督预训练；当前 VLA-JEPA 直接使用冻结后的最终 encoder。</figcaption>
+      </figure>
+
+      <h3>标准 V-JEPA2 原始预训练</h3>
+      <p>online encoder 接收梯度更新，target encoder 不接收梯度，而是缓慢跟随 online encoder：</p>
+      <div class="equation">target_new = m × target_old + (1 - m) × online_new</div>
+      <p>当动量 <code>m</code> 接近 1 时，target 的变化很慢，像把最近很多步 student 权重做平滑平均。这样监督目标不会在每个 step 大幅摆动。</p>
+
+      <h3>当前 VLA-JEPA 微调</h3>
+      <p>仓库没有 EMA updater，也没有 momentum schedule。它加载已经训练完的 <code>vjepa2-vitl-fpc64-256</code>，在 forward 中通过 <code>torch.no_grad()</code> 生成状态标签。Qwen3-VL 和 V-JEPA2 不是同构网络，所以也不存在“把 Qwen 权重 EMA 给 V-JEPA2”的操作。</p>
+
+      <div class="answer">
+        <strong>配置建议</strong>
+        除了现有 <code>torch.no_grad()</code>，还应设置 <code>freeze_modules: vj_encoder</code>，让它不进入 optimizer 参数组，并明确保持静态 target 身份。
+      </div>
+    </section>
+
+    <section id="inference">
+      <h2>训练结束，谁还会上场</h2>
+      <figure>
+        <img src="assets/06-inference.png" alt="VLA-JEPA 训练与机器人推理模块差异">
+        <figcaption>图 6：JEPA 分支负责教学；机器人部署只保留当前观测到动作的因果路径。</figcaption>
+      </figure>
+
+      <h3>训练时</h3>
+      <p>Qwen3-VL、V-JEPA2、world predictor 和 action head 都参与前向计算。真正接收梯度的是 Qwen3-VL、world predictor 与 action head；V-JEPA2 只提供固定监督。</p>
+
+      <h3>机器人推理时</h3>
+      <div class="flow" aria-label="机器人推理数据流">
+        <div class="node">当前双相机图像<br>任务文本 + state</div>
+        <div class="arrow">→</div>
+        <div class="node">Qwen3-VL<br>动作查询</div>
+        <div class="arrow">→</div>
+        <div class="node yellow">Flow Matching 动作头<br>action chunk</div>
+      </div>
+      <p>源码的 <code>predict_action()</code> 没有调用 <code>vj_encoder</code> 或 <code>vj_predictor</code>。因此部署时不需要未来帧，也不需要为了运行 target encoder 而等待一段视频。</p>
+
+      <div class="note">
+        <strong>这仍然属于行为克隆</strong>
+        action head 仍使用机器人示范动作监督。VLA-JEPA 的区别不是抛弃 BC，而是在 BC 上增加 latent world-model objective，让动作表示同时承担“解释未来状态变化”的责任。
+      </div>
+    </section>
+
+    <section id="code">
+      <h2>源码与权重对照表</h2>
+      <table>
+        <thead>
+          <tr><th>概念</th><th>源码名称</th><th>参数量</th><th>训练状态</th><th>推理使用</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>VLM 学生</td><td><code>qwen_vl_interface</code></td><td>2438.7M</td><td>训练，低学习率</td><td>是</td></tr>
+          <tr><td>动作执行器</td><td><code>action_model</code></td><td>155.2M</td><td>训练，高学习率</td><td>是</td></tr>
+          <tr><td>静态老师</td><td><code>vj_encoder</code></td><td>326.0M</td><td>冻结</td><td>否</td></tr>
+          <tr><td>世界预测器</td><td><code>vj_predictor</code></td><td>161.7M</td><td>训练</td><td>否</td></tr>
+        </tbody>
+      </table>
+
+      <pre><code># 模型构造
+self.qwen_vl_interface = get_vlm_model(config)
+self.action_model = get_action_model(config)
+self.vj_encoder = AutoModel.from_pretrained(base_encoder)
+self.vj_predictor = VisionTransformerPredictorAC(...)
+
+# target encoder 只生成监督特征
+with torch.no_grad():
+    video_embeddings = self.vj_encoder.get_vision_features(...)
+
+# world-model 对齐
+predicted_states = self.vj_predictor(input_states, action_tokens)
+wm_loss = F.l1_loss(predicted_states, gt_states)</code></pre>
+
+      <p>对应源码：</p>
+      <ul>
+        <li><a href="../../starVLA/model/framework/VLA_JEPA.py">starVLA/model/framework/VLA_JEPA.py</a></li>
+        <li><a href="../../starVLA/model/modules/action_model/GR00T_ActionHeader.py">starVLA/model/modules/action_model/GR00T_ActionHeader.py</a></li>
+        <li><a href="../../starVLA/model/modules/action_model/flow_matching_head/cross_attention_dit.py">starVLA/model/modules/action_model/flow_matching_head/cross_attention_dit.py</a></li>
+        <li><a href="../../starVLA/model/modules/world_model/vj2_predictor.py">starVLA/model/modules/world_model/vj2_predictor.py</a></li>
+        <li><a href="../../scripts/config/vlajepa_robot_ft.yaml">scripts/config/vlajepa_robot_ft.yaml</a></li>
+      </ul>
+
+      <h3>本地应使用的权重</h3>
+      <pre><code>~/models_zoo/Qwen3-VL-2B-Instruct
+~/models_zoo/vjepa2-vitl-fpc64-256
+~/models_zoo/vla_jepa/Pretrain/checkpoints/VLA-JEPA-pretrain.pt</code></pre>
+      <p>不要直接将 target encoder 换成 <code>vjepa2.1-vitl-fpc64-384</code>：当前完整预训练 checkpoint、视频预处理分辨率和位置编码均按 256 版本构建。</p>
+    </section>
+
+    <section id="sources">
+      <h2>资料来源</h2>
+      <ul>
+        <li><a href="https://arxiv.org/html/2602.10098">VLA-JEPA 论文全文</a></li>
+        <li><a href="https://github.com/ginwind/VLA-JEPA">VLA-JEPA 官方仓库</a></li>
+        <li><a href="https://github.com/facebookresearch/vjepa2">V-JEPA2 官方仓库</a></li>
+        <li><a href="https://arxiv.org/html/2505.15659">FLARE 论文全文</a></li>
+        <li><a href="https://research.nvidia.com/labs/gear/gr00t-n15/">NVIDIA GR00T N1.5 架构说明</a></li>
+      </ul>
+      <p class="story"><strong>一句话收尾：</strong>V-JEPA2 负责告诉模型“未来世界应该长成什么特征”，Qwen3-VL 负责从当前观测推断“怎样变化”，action head 再把这种理解变成机械臂动作。</p>
+    </section>
+  </main>
+
+  <footer>
+    <p>基于 VLA-JEPA 论文、官方代码和本地 checkpoint 结构整理。漫画用于帮助建立直觉；模块名称、冻结关系和训练路径以源码对照表为准。</p>
+  </footer>
+</body>
+</html>

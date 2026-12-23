@@ -1,0 +1,47 @@
+{
+  "flow_residual": {
+    "bf16_then_fp32_reduce": 4.076957702636719e-05,
+    "fp32": 1.6666555893607438e-05,
+    "ratio": 2.4461908799048646
+  },
+  "synthetic_narrow_stats": {
+    "before": {
+      "low": 0.9984999895095825,
+      "high": 0.9990000128746033,
+      "gradient": 0.000250011682510376
+    },
+    "after_bfloat16": {
+      "low": 1.0,
+      "high": 1.0,
+      "gradient": 0.0
+    }
+  },
+  "sample_time": {
+    "torch.float32": {
+      "min": -0.0010000931797549129,
+      "max": 0.9997702240943909,
+      "negative_count": 1469,
+      "zero_count": 0,
+      "unique_values": 965752,
+      "minimum_bucket": -1
+    },
+    "torch.bfloat16": {
+      "min": 0.0,
+      "max": 1.0,
+      "negative_count": 0,
+      "zero_count": 2938,
+      "unique_values": 257,
+      "minimum_bucket": 0
+    }
+  },
+  "legacy_rope": {
+    "norm_ratio_min": 0.8268927335739136,
+    "norm_ratio_max": 1.1179593801498413,
+    "norm_difference_max": 1.1155319213867188
+  },
+  "notes": [
+    "Actual production functions are AST-extracted; no model weights or GPU used.",
+    "Narrow statistics are synthetic trigger evidence, not the current dataset.",
+    "Relative residual error does not establish task degradation."
+  ]
+}
